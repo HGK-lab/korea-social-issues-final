@@ -1,0 +1,14 @@
+# 점검 산출물
+shots/
+.taste-skill/
+# taste kit 중 페이지가 쓰는 파일만 올린다
+assets/*
+!assets/system.css
+!assets/system.js
+!assets/motion/
+assets/motion/*
+!assets/motion/motion.css
+!assets/motion/motion.js
+!assets/ui/
+assets/ui/*
+!assets/ui/ui.js

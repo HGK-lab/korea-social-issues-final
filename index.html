@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="한국 사회문제 진단 기말 이해요약">
 <meta property="og:description" content="8개 장을 원인과 해결의 짝으로 묶은 학습 노트">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://hgk-lab.github.io/korea-social-issues-final/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f4eedf">
@@ -36,7 +36,6 @@
   --t-body: 18px;
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <!-- page CSS: 한지 바탕과 읽기용 장 카드 (공부용 읽기 페이지라 kit에 없는 부분만) -->
 <style>
   body { background: #f4eedf url("hanji.svg") repeat; background-size: 600px 600px; color: var(--ink);
@@ -136,7 +135,7 @@
   .meta { font-size: 15px; color: var(--muted); margin: 0 0 var(--s-2); }
   footer.foot { padding-block: var(--s-7) var(--s-8); color: var(--muted); font-size: 15px; }
   footer.foot p { margin: 0 0 var(--s-2); max-width: 46em; }
-  @media (max-width: 760px) {
+  @media screen and (max-width: 760px) {
     .bar__now { display: none; }
     .pager { grid-template-columns: 1fr; }
     .pager .next { grid-column: 1; }
@@ -155,9 +154,11 @@
   }
   /* 아래 이동 막대(휴대폰·태블릿) */
   .dock { display: none; }
-  @media (max-width: 760px) {
+  @media screen and (max-width: 760px) {
     :root { --gut: 16px; }
-    body { line-height: 1.7; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+    body { line-height: 1.7; }
+    /* 아래 막대는 스크립트가 켤 때만 보이므로 여백도 그때만 */
+    html.has-js body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
     main .wrap, .bar .wrap, footer .wrap { width: 100%; margin-inline: 0; padding-inline: 16px; }
     /* 종이 카드를 화면 끝까지 넓혀 글줄 폭을 확보 */
     .sheet { margin-inline: -16px; border-radius: 0; border-inline: 0; padding: var(--s-5) 20px var(--s-6); }
@@ -197,7 +198,8 @@
   @media print {
     body, .bar { background: #fff; }
     .bar, .scrim, .drawer, .chips, .pager, .intro__more, .dock { display: none !important; }
-    main > section.read[hidden] { display: block !important; }
+    /* 인쇄는 모든 장을 이어서: kit의 화면 높이 규칙을 숨긴 장에도 풀어 준다 */
+    main > section.read, main > section.read[hidden] { height: auto !important; min-height: 0 !important; display: block !important; }
     .sheet { box-shadow: none; background: #fff; break-inside: auto; }
     .read { padding-block: 16px; }
   }
@@ -212,7 +214,7 @@
     <a class="skip-link" href="#content">본문으로 건너뛰기</a>
     <a class="bar__logo" href="#home">기말 이해요약</a>
     <p class="bar__now" data-now></p>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-menu-open>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-menu-open hidden>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>챕터</span>
     </button>
@@ -237,10 +239,10 @@
     <ul class="dlist">
       <li><a href="#ch1"><span class="dnum">1장</span><span>집단 이기주의</span></a></li>
       <li><a href="#ch2"><span class="dnum">2장</span><span>포퓰리즘</span></a></li>
-      <li><a href="#ch3"><span class="dnum">3장</span><span>소득⁠·⁠자산 양극화</span></a></li>
+      <li><a href="#ch3"><span class="dnum">3장</span><span><span class="nw">소득·자산</span> 양극화</span></a></li>
       <li><a href="#ch5"><span class="dnum">5장</span><span>건강 격차</span></a></li>
       <li><a href="#ch7"><span class="dnum">7장</span><span>기후 위기</span></a></li>
-      <li><a href="#ch8"><span class="dnum">8장</span><span>저출산⁠·⁠고령화</span></a></li>
+      <li><a href="#ch8"><span class="dnum">8장</span><span><span class="nw">저출산·고령화</span></span></a></li>
       <li><a href="#ch9"><span class="dnum">9장</span><span>외국인 혐오</span></a></li>
       <li><a href="#ch10"><span class="dnum">10장</span><span>디지털 사회</span></a></li>
     </ul>
@@ -252,7 +254,7 @@
 </aside>
 
 <main id="content">
-  <section class="read intro" id="home" data-enter aria-labelledby="intro-h">
+  <section class="read intro" id="home" aria-labelledby="intro-h">
     <div class="wrap">
       <p class="eyebrow">『한국 사회문제 진단』 기말 대비</p>
       <h1 id="intro-h">8개 장, 원인과 해결을 짝으로 이해하기</h1>
@@ -263,7 +265,7 @@
         <li><a href="#ch3">3장 양극화</a></li>
         <li><a href="#ch5">5장 건강 격차</a></li>
         <li><a href="#ch7">7장 기후 위기</a></li>
-        <li><a href="#ch8">8장 저출산⁠·⁠고령화</a></li>
+        <li><a href="#ch8">8장 <span class="nw">저출산·고령화</span></a></li>
         <li><a href="#ch9">9장 외국인 혐오</a></li>
         <li><a href="#ch10">10장 디지털 사회</a></li>
       </ul>
@@ -298,9 +300,9 @@
       <h2 id="map-h">장 사이 연결 지도</h2>
       <div class="sheet">
         <ul class="links">
-          <li><b>3장 양극화가 뿌리입니다</b>불평등이 1장의 제로섬 경쟁, 2장의 포퓰리즘 지지, 5장의 건강 격차, 8장의 결혼⁠·⁠출산 포기로 이어집니다. 다른 장 답안에 '경제적 불평등'을 원인으로 넣을 때 3장 근거를 빌려 쓸 수 있습니다.</li>
+          <li><b>3장 양극화가 뿌리입니다</b>불평등이 1장의 제로섬 경쟁, 2장의 포퓰리즘 지지, 5장의 건강 격차, 8장의 <span class="nw">결혼·출산</span> 포기로 이어집니다. 다른 장 답안에 '경제적 불평등'을 원인으로 넣을 때 3장 근거를 빌려 쓸 수 있습니다.</li>
           <li><b>8장 저출산이 9장으로 이어집니다</b>일손이 줄어 외국인 노동자가 들어오고, 그 과정에서 혐오 문제가 생깁니다. 9장 결론도 노동력 부족을 다문화 사회의 이유로 듭니다.</li>
-          <li><b>'우리 대 그들'은 1⁠·⁠2⁠·⁠9장에 공통입니다</b>내집단과 외집단을 가르는 같은 심리가 집단 이기주의, 포퓰리즘의 분열, 외국인 혐오를 만듭니다.</li>
+          <li><b>'우리 대 그들'은 <span class="nw">1·2·9장에</span> 공통입니다</b>내집단과 외집단을 가르는 같은 심리가 집단 이기주의, 포퓰리즘의 분열, 외국인 혐오를 만듭니다.</li>
           <li><b>해법은 제도와 시민교육, 두 축입니다</b>거의 모든 장이 제도를 고치는 해법과 사람의 인식을 바꾸는 교육을 함께 제시합니다.</li>
         </ul>
       </div>
@@ -310,7 +312,7 @@
   <!-- 1장 -->
   <section class="read" id="ch1" aria-labelledby="ch1-h">
     <div class="wrap">
-      <p class="meta">1장 ⁠·⁠ <span class="nw">010~030쪽</span></p>
+      <p class="meta">1장 · <span class="nw">010~030쪽</span></p>
       <h2 id="ch1-h">집단 이기주의와 그 폐해</h2>
       <div class="sheet">
         <p class="core">이익을 주장하는 것 자체는 헌법이 보장하는 권리다. 토론과 공정한 절차를 무시하고 밀어붙일 때 집단 이기주의가 된다.</p>
@@ -332,10 +334,10 @@
             <div class="ph">원인</div><div class="ph">해결</div>
             <div class="cause"><span class="tag">문화적</span><p>내집단 유대가 외집단 배타성으로 번집니다(연고주의, 지역감정). 한국의 '우리성'은 정에 기반한 관계적 집단주의입니다. 낮은 신뢰와 제로섬 사고가 더해집니다.</p></div>
             <div class="sol"><span class="tag">문화적 해결</span><p>민주시민교육(<span class="nw">2018년</span> 종합계획)으로 '우리 대 그들' 사고를 넘어섭니다. 언론은 특정 집단을 악마화하지 않고, 지역마다 공론장을 만듭니다. 단기 성과는 어렵습니다.</p></div>
-            <div class="cause"><span class="tag">사회구조적</span><p>수도권은 면적 <span class="nw">11.8%</span>에 인구 <span class="nw">50.5%</span>가 삽니다. 상⁠·⁠하위 20% 자산 격차는 <span class="nw">약 64배</span>입니다.</p></div>
+            <div class="cause"><span class="tag">사회구조적</span><p>수도권은 면적 <span class="nw">11.8%</span>에 인구 <span class="nw">50.5%</span>가 삽니다. <span class="nw">상·하위</span> 20% 자산 격차는 <span class="nw">약 64배</span>입니다.</p></div>
             <div class="sol"><span class="tag">정책적 해결</span><p>기피 시설 지역에 보상 패키지를 주는 핌피 전략(폐기물시설촉진법, <span class="nw">1991년</span>). 돈만으로는 한계가 있어 설득과 소통을 함께 합니다.</p></div>
             <div class="cause"><span class="tag">제도적</span><p>1987년 민주화와 1995년 지방자치로 권리의식은 자랐지만 조율할 공론장과 합의 장치가 약합니다. 갈등 대응이 예방보다 사후 수습에 치우칩니다.</p></div>
-            <div class="sol"><span class="tag">제도적 해결</span><p>갈등 조정 기구를 상설화하고 정책 초기에 공론화합니다. 신고리 5⁠·⁠6호기는 시민참여단 <span class="nw">471명</span>이 숙의로&nbsp;합의했습니다.</p></div>
+            <div class="sol"><span class="tag">제도적 해결</span><p>갈등 조정 기구를 상설화하고 정책 초기에 공론화합니다. 신고리 <span class="nw">5·6호기는</span> 시민참여단 <span class="nw">471명</span>이 숙의로&nbsp;합의했습니다.</p></div>
           </div>
           <p class="note">원인과 해결을 짝지은 것은 외우기 쉽게 묶은 것입니다. 교재는 원인과 해결을 각각 세 갈래로 나눠 씁니다.</p>
         </div>
@@ -344,7 +346,7 @@
           <ul class="list">
             <li>서진학교: 장애 아동 부모가 무릎 꿇고 호소, <span class="nw">2020년 3월</span> 개교</li>
             <li>공공정책 갈등 비용: <span class="nw">1990~2022년</span> 누적 <span class="nw">2,628조 원</span></li>
-            <li>법원 판결로 끝나면 <span class="nw">약 159조 원</span>, 협상⁠·⁠중재로 끝나면 <span class="nw">약 77~78조 원</span></li>
+            <li>법원 판결로 끝나면 <span class="nw">약 159조 원</span>, <span class="nw">협상·중재로</span> 끝나면 <span class="nw">약 77~78조 원</span></li>
           </ul>
         </div>
         <p class="trap"><b>함정</b> 정의 다음 문장에 "이익집단 활동 자체는 기본권"을 꼭 넣습니다. 이 구분이 이 장의 핵심 논지입니다.</p>
@@ -355,19 +357,19 @@
   <!-- 2장 -->
   <section class="read" id="ch2" aria-labelledby="ch2-h">
     <div class="wrap">
-      <p class="meta">2장 ⁠·⁠ <span class="nw">033~055쪽</span></p>
+      <p class="meta">2장 · <span class="nw">033~055쪽</span></p>
       <h2 id="ch2-h">포퓰리즘의 확산과 민주주의 위기</h2>
       <div class="sheet">
         <p class="core">포퓰리즘은 정치인만의 문제가 아니라 시민의 태도 문제다. 민주주의는 제도만으로 유지되지 않는다.</p>
         <div class="block">
           <h3>이야기 흐름</h3>
-          <p class="flow">불평등이 커지고 기존 정치가 나를 대변하지 않는다고 느낀 시민은 문제를 단순하고 직접적으로 풀겠다는 지도자에게 끌립니다(수요). 지도자와 정당은 그 감정을 이용해 지지를 얻습니다(공급). 그 결과 사회는 '우리 대 그들'로 갈라지고, 사법부⁠·⁠언론⁠·⁠선거 같은 민주 제도가 불신을 받습니다. 해결도 두 측면을 겨냥합니다. 공급은 제도로, 수요는 시민교육으로 줄입니다.</p>
+          <p class="flow">불평등이 커지고 기존 정치가 나를 대변하지 않는다고 느낀 시민은 문제를 단순하고 직접적으로 풀겠다는 지도자에게 끌립니다(수요). 지도자와 정당은 그 감정을 이용해 지지를 얻습니다(공급). 그 결과 사회는 '우리 대 그들'로 갈라지고, <span class="nw">사법부·언론·선거</span> 같은 민주 제도가 불신을 받습니다. 해결도 두 측면을 겨냥합니다. 공급은 제도로, 수요는 시민교육으로 줄입니다.</p>
         </div>
         <div class="block">
           <h3>문제점 (부작용)</h3>
           <ul class="list">
-            <li><strong>사회적 분열 심화</strong>: '선량한 국민 대 부패한 엘리트', '우리 대 이민자⁠·⁠소수자'로 나눕니다. 특정 집단을 타자화하고, 소셜미디어의 확증 편향이 배타성을 키웁니다.</li>
-            <li><strong>민주적 제도 약화</strong>: 사법부⁠·⁠언론⁠·⁠선거가 부패했다고 주장해 제도 불신과 투표 참여 하락을 부릅니다. 브라질 보우소나루는 대선 결과를 부정했고, 인도 모디 정부는 비판 언론을 억압했습니다.</li>
+            <li><strong>사회적 분열 심화</strong>: '선량한 국민 대 부패한 엘리트', '우리 대 <span class="nw">이민자·소수자'로</span> 나눕니다. 특정 집단을 타자화하고, 소셜미디어의 확증 편향이 배타성을 키웁니다.</li>
+            <li><strong>민주적 제도 약화</strong>: <span class="nw">사법부·언론·선거가</span> 부패했다고 주장해 제도 불신과 투표 참여 하락을 부릅니다. 브라질 보우소나루는 대선 결과를 부정했고, 인도 모디 정부는 비판 언론을 억압했습니다.</li>
           </ul>
         </div>
         <div class="block">
@@ -375,7 +377,7 @@
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
             <div class="cause"><span class="tag">공급 측면</span><p>정치적 이득을 노린 지도자와 정당이 포퓰리즘을 촉발합니다. 한국은 겉으로 정당 중심이지만 실제로는 지도자 중심으로 움직이고, 유명인을 향한 추종심이 강합니다.</p></div>
-            <div class="sol"><span class="tag">제도적 대응</span><p>불만의 뿌리인 불평등과 소외를 복지로 줄입니다(스웨덴⁠·⁠덴마크). 독립 언론과 사실 확인 단체가 선동을 감시합니다(독일⁠·⁠프랑스).</p></div>
+            <div class="sol"><span class="tag">제도적 대응</span><p>불만의 뿌리인 불평등과 소외를 복지로 줄입니다(<span class="nw">스웨덴·덴마크</span>). 독립 언론과 사실 확인 단체가 선동을 감시합니다(<span class="nw">독일·프랑스</span>).</p></div>
             <div class="cause"><span class="tag">수요 측면</span><p>격차가 커지고 내 목소리가 정책에 반영되지 않는다고 느낀 시민이 '잠재적 포퓰리스트'가 됩니다. 불안할수록 이 성향이 뚜렷해집니다.</p></div>
             <div class="sol"><span class="tag">시민교육</span><p>세 가지를 기릅니다. 토론과 의사소통 역량, 다양한 관점을 받아들이는 태도, 가짜 뉴스에 휘둘리지 않는 비판적 사고력.</p></div>
           </div>
@@ -383,7 +385,7 @@
         <div class="block">
           <h3>외울 근거</h3>
           <ul class="list">
-            <li>스웨덴⁠·⁠덴마크: 강한 복지로 불평등을 줄여 포퓰리스트 영향력을 제한한 사례</li>
+            <li><span class="nw">스웨덴·덴마크</span>: 강한 복지로 불평등을 줄여 포퓰리스트 영향력을 제한한 사례</li>
             <li>보우소나루 정부(<span class="nw">2019~2022</span>)의 선거 불신, 모디 정부(<span class="nw">2014~</span>)의 언론 억압</li>
           </ul>
         </div>
@@ -395,7 +397,7 @@
   <!-- 3장 -->
   <section class="read" id="ch3" aria-labelledby="ch3-h">
     <div class="wrap">
-      <p class="meta">3장 ⁠·⁠ <span class="nw">058~085쪽</span></p>
+      <p class="meta">3장 · <span class="nw">058~085쪽</span></p>
       <h2 id="ch3-h">소득과 자산의 양극화</h2>
       <div class="sheet">
         <p class="core">양극화는 개인의 문제가 아니라 사회 전체의 지속 가능성을 위협하는 문제다. 소득과 자산의 격차는 부동산을 고리로 서로를 키운다.</p>
@@ -415,14 +417,14 @@
           <h3>원인과 해결의 짝</h3>
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
-            <div class="cause"><span class="tag">인적 자본 이론</span><p>교육⁠·⁠훈련 투자 차이가 노동 생산성 차이를 낳고, 고숙련은 고임금, 저숙련은 저임금으로 갈립니다.</p></div>
+            <div class="cause"><span class="tag">인적 자본 이론</span><p><span class="nw">교육·훈련</span> 투자 차이가 노동 생산성 차이를 낳고, 고숙련은 고임금, 저숙련은 저임금으로 갈립니다.</p></div>
             <div class="sol"><span class="tag">인적 자본 투자 지원</span><p>직업 교육과 생산성에 직결되는 훈련 프로그램을 제도적으로 지원합니다.</p></div>
             <div class="cause"><span class="tag">노동시장 분절론</span><p>1차 시장(고임금, 안정, 승진)과 2차 시장(저임금, 불안정) 사이 이동이 극히 제한되어 격차가 굳습니다.</p></div>
-            <div class="sol"><span class="tag">임금 차별 완화</span><p>동일 노동⁠·⁠동일 임금 원칙과 그 판단 기준을 근로기준법에 구체적으로 적습니다.</p></div>
+            <div class="sol"><span class="tag">임금 차별 완화</span><p>동일 <span class="nw">노동·동일</span> 임금 원칙과 그 판단 기준을 근로기준법에 구체적으로 적습니다.</p></div>
             <div class="cause"><span class="tag">자산 구성</span><p>고분위일수록 부동산 같은 실물자산 비중이 높아 집값이 오르면 격차가 커집니다. 무주택층은 축적 기회를 잃습니다.</p></div>
-            <div class="sol"><span class="tag">주택⁠·⁠자산 정책</span><p>실수요자와 주거 취약층 공급은 계속하고 투기 수요는 줄입니다. 저축액에 비례해 지원하는 자산 형성 지원 사업을 넓힙니다.</p></div>
+            <div class="sol"><span class="tag"><span class="nw">주택·자산</span> 정책</span><p>실수요자와 주거 취약층 공급은 계속하고 투기 수요는 줄입니다. 저축액에 비례해 지원하는 자산 형성 지원 사업을 넓힙니다.</p></div>
           </div>
-          <p class="note">다섯째 해결은 전체에 걸칩니다. 소득세⁠·⁠재산세로 재분배하고 사회보장을 강화하며, 증여세⁠·⁠상속세로 부의 대물림을 줄입니다.</p>
+          <p class="note">다섯째 해결은 전체에 걸칩니다. <span class="nw">소득세·재산세로</span> 재분배하고 사회보장을 강화하며, <span class="nw">증여세·상속세로</span> 부의 대물림을 줄입니다.</p>
         </div>
         <div class="block">
           <h3>외울 근거</h3>
@@ -431,7 +433,7 @@
             <li>자산 형성 지원 사업: 저소득 가구 청년이 <span class="nw">월 10만~50만 원</span>을 저축하면 근로 소득 장려금을 더해 줍니다</li>
           </ul>
         </div>
-        <p class="trap"><b>함정</b> 원인 세 가지에 '인적 자본 이론', '노동시장 분절론'처럼 이론 이름을 붙여 씁니다. 1차⁠·⁠2차 노동시장 구분까지 쓰면 좋습니다.</p>
+        <p class="trap"><b>함정</b> 원인 세 가지에 '인적 자본 이론', '노동시장 분절론'처럼 이론 이름을 붙여 씁니다. <span class="nw">1차·2차</span> 노동시장 구분까지 쓰면 좋습니다.</p>
       </div>
     </div>
   </section>
@@ -439,13 +441,13 @@
   <!-- 5장 -->
   <section class="read" id="ch5" aria-labelledby="ch5-h">
     <div class="wrap">
-      <p class="meta">5장 ⁠·⁠ <span class="nw">113~136쪽</span></p>
+      <p class="meta">5장 · <span class="nw">113~136쪽</span></p>
       <h2 id="ch5-h">건강 격차와 삶의 질 저하</h2>
       <div class="sheet">
-        <p class="core">건강은 개인 문제처럼 보이지만 생활 환경과 의료 접근 기회라는 사회구조가 만든다. 그래서 보건만이 아니라 노동⁠·⁠주거⁠·⁠복지⁠·⁠교육 정책이 함께 가야 한다.</p>
+        <p class="core">건강은 개인 문제처럼 보이지만 생활 환경과 의료 접근 기회라는 사회구조가 만든다. 그래서 보건만이 아니라 <span class="nw">노동·주거·복지·교육</span> 정책이 함께 가야 한다.</p>
         <div class="block">
           <h3>이야기 흐름</h3>
-          <p class="flow">형편이 어려운 가정과 재정이 약한 지역은 좋은 의료를 쓰기 어렵습니다(경제력). 계급에 따라 먹는 음식과 여가가 달라 하층일수록 질병과 스트레스에 취약합니다(문화 자본). 비정규직은 저임금⁠·⁠장시간 노동을 하면서도 아파도 쉬지 못합니다(고용 형태). 해결은 소득 격차를 줄이고, 의료 자원을 공정하게 나누고, 취약 노동자의 건강 관리를 강화하는 세 갈래입니다.</p>
+          <p class="flow">형편이 어려운 가정과 재정이 약한 지역은 좋은 의료를 쓰기 어렵습니다(경제력). 계급에 따라 먹는 음식과 여가가 달라 하층일수록 질병과 스트레스에 취약합니다(문화 자본). 비정규직은 <span class="nw">저임금·장시간</span> 노동을 하면서도 아파도 쉬지 못합니다(고용 형태). 해결은 소득 격차를 줄이고, 의료 자원을 공정하게 나누고, 취약 노동자의 건강 관리를 강화하는 세 갈래입니다.</p>
         </div>
         <div class="block">
           <h3>문제점 (격차의 실태)</h3>
@@ -460,11 +462,11 @@
           <h3>원인과 해결의 짝</h3>
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
-            <div class="cause"><span class="tag">가정⁠·⁠지역의 경제력 (핵심)</span><p>의료비를 감당하기 어렵고, 지역 재정이 약하면 시설과 인력이 부족합니다. 건강보험만으로는 같은 수준의 의료를 보장하지 못합니다.</p></div>
+            <div class="cause"><span class="tag"><span class="nw">가정·지역의</span> 경제력 (핵심)</span><p>의료비를 감당하기 어렵고, 지역 재정이 약하면 시설과 인력이 부족합니다. 건강보험만으로는 같은 수준의 의료를 보장하지 못합니다.</p></div>
             <div class="sol"><span class="tag">경제 격차 완화</span><p>임금 구조와 조세를 고쳐 소득 격차를 줄이고, 국가 차원의 탈빈곤 정책을 펼칩니다.</p></div>
             <div class="cause"><span class="tag">문화적 요인</span><p>문화 자본에 따라 식습관과 여가가 다릅니다. 이 계급 문화는 경제적 조건이 오래 쌓인 결과라 경제 요인의 연장선입니다.</p></div>
             <div class="sol"><span class="tag">의료 자원 공정 배분</span><p>중소 도시와 농어촌에 의료시설과 인력을 늘립니다. 의료 급여 대상 확대, 본인 부담 축소, 취약 계층 방문 건강 관리를 합니다.</p></div>
-            <div class="cause"><span class="tag">고용 형태</span><p>비정규직은 저임금⁠·⁠장시간 노동에 노출되고, 아프면 대체될 처지라 건강을 관리하지 못합니다.</p></div>
+            <div class="cause"><span class="tag">고용 형태</span><p>비정규직은 <span class="nw">저임금·장시간</span> 노동에 노출되고, 아프면 대체될 처지라 건강을 관리하지 못합니다.</p></div>
             <div class="sol"><span class="tag">취약 노동자 건강 관리</span><p>근로자건강센터(<span class="nw">50인 미만</span> 사업장)와 건강 디딤돌 사업의 대상을 재정 지원으로 넓힙니다.</p></div>
           </div>
           <p class="note">문화적 요인과 의료 자원 배분은 직접 짝이 아닙니다. 교재는 원인 세 가지와 해결 세 가지를 순서대로 제시합니다.</p>
@@ -476,7 +478,7 @@
             <li>의료 급여 수급자 <span class="nw">약 151만 명</span>, 수급률&nbsp;<span class="nw">2.9%(2023)</span></li>
           </ul>
         </div>
-        <p class="trap"><b>함정</b> 결론에서 '보건 부문만으로는 안 되고 노동⁠·⁠주거⁠·⁠복지⁠·⁠교육 정책을 연계해야 한다'를 꼭 씁니다.</p>
+        <p class="trap"><b>함정</b> 결론에서 '보건 부문만으로는 안 되고 <span class="nw">노동·주거·복지·교육</span> 정책을 연계해야 한다'를 꼭 씁니다.</p>
       </div>
     </div>
   </section>
@@ -484,7 +486,7 @@
   <!-- 7장 -->
   <section class="read" id="ch7" aria-labelledby="ch7-h">
     <div class="wrap">
-      <p class="meta">7장 ⁠·⁠ <span class="nw">158~176쪽</span></p>
+      <p class="meta">7장 · <span class="nw">158~176쪽</span></p>
       <h2 id="ch7-h">기후 위기와 환경문제</h2>
       <div class="sheet">
         <p class="core">지금의 기후변화는 인간이 화석연료를 태운 결과다. 대응은 줄이기(감축)와 견디기(적응), 그리고 그 과정을 공정하게(정의로운 전환) 하는 것이다.</p>
@@ -512,7 +514,7 @@
         <div class="block">
           <h3>해결 (대응 전략)</h3>
           <ul class="list">
-            <li><strong>감축</strong>: 2030년까지 신재생에너지 발전 비중 <span class="nw">30.2%</span>. 산업 효율화, 전기차⁠·⁠대중교통, 축산 메탄 저감, 폐기물 메탄 활용.</li>
+            <li><strong>감축</strong>: 2030년까지 신재생에너지 발전 비중 <span class="nw">30.2%</span>. 산업 효율화, <span class="nw">전기차·대중교통</span>, 축산 메탄 저감, 폐기물 메탄 활용.</li>
             <li><strong>적응</strong>: 기후에 강한 품종과 스마트 농업, 홍수 방어와 해수담수화, 도시 숲, 기후 보험.</li>
             <li><strong>정의로운 전환</strong>: 사라지는 산업의 노동자와 지역을 보호합니다. 독일은 2038년 탈석탄 과정에서 노동자 소득을 <span class="nw">최장 5년</span> 보전합니다. 한국은 법적 기반이 부족합니다.</li>
             <li><strong>교육</strong>: 정규 교육과정의 체계적 기후 교육, 체험형 교육, 지역 캠페인.</li>
@@ -533,13 +535,13 @@
   <!-- 8장 -->
   <section class="read" id="ch8" aria-labelledby="ch8-h">
     <div class="wrap">
-      <p class="meta">8장 ⁠·⁠ <span class="nw">177~198쪽</span></p>
+      <p class="meta">8장 · <span class="nw">177~198쪽</span></p>
       <h2 id="ch8-h">저출산과 고령화의 도전과 미래</h2>
       <div class="sheet">
         <p class="core">구조적 불평등 해소, 사회 인식 변화, 기술 혁신을 아우르는 포괄적 접근이 필요하다. 고령화의 약 70%는 저출산 때문이다.</p>
         <div class="block">
           <h3>이야기 흐름</h3>
-          <p class="flow">결혼과 자녀를 꼭 해야 한다는 가치관이 약해졌고, 일자리와 집이 불안하며, 아이를 낳으면 여성이 경력에서 불이익을 받습니다(차일드 페널티). 그래서 아이가 줄고, 기대수명이 늘어난 것과 겹쳐 사회가 빠르게 늙습니다. 일할 사람이 줄어 성장률이 떨어지고, 의료⁠·⁠연금 부담이 커지며, 노인 빈곤과 세대 갈등이 생깁니다. 해결은 저출산 쪽(성평등, 청년 일자리⁠·⁠주거, 양육비)과 고령화 쪽(노인 일자리, 노후 소득, 인식 개선, 기술)으로&nbsp;나뉩니다.</p>
+          <p class="flow">결혼과 자녀를 꼭 해야 한다는 가치관이 약해졌고, 일자리와 집이 불안하며, 아이를 낳으면 여성이 경력에서 불이익을 받습니다(차일드 페널티). 그래서 아이가 줄고, 기대수명이 늘어난 것과 겹쳐 사회가 빠르게 늙습니다. 일할 사람이 줄어 성장률이 떨어지고, <span class="nw">의료·연금</span> 부담이 커지며, 노인 빈곤과 세대 갈등이 생깁니다. 해결은 저출산 쪽(성평등, 청년 <span class="nw">일자리·주거</span>, 양육비)과 고령화 쪽(노인 일자리, 노후 소득, 인식 개선, 기술)으로&nbsp;나뉩니다.</p>
         </div>
         <div class="block">
           <h3>문제점</h3>
@@ -547,7 +549,7 @@
             <li><strong>잠재성장률 하락</strong>: 연 <span class="nw">2.3%(2021~2025)</span>에서 2061년 이후 <span class="nw">−0.1%</span>까지 떨어질 전망입니다.</li>
             <li><strong>사회보험 재정 부담</strong>: 65세 이상은 건강보험 적용 인구의 <span class="nw">17.9%</span>인데 진료비의 <span class="nw">44.1%</span>를 씁니다. 부양비는 <span class="nw">41.4%(2023)</span>에서 <span class="nw">101.2%(2058)</span>로 오를 전망입니다.</li>
             <li><strong>노인 빈곤</strong>: 66세 이상 빈곤율 <span class="nw">39.3%</span>로 OECD 최고입니다.</li>
-            <li><strong>세대 갈등</strong>: 복지⁠·⁠연금⁠·⁠정년을 둘러싼 갈등이 노인 혐오와 연령차별로 번집니다.</li>
+            <li><strong>세대 갈등</strong>: <span class="nw">복지·연금·정년을</span> 둘러싼 갈등이 노인 혐오와 연령차별로 번집니다.</li>
           </ul>
         </div>
         <div class="block">
@@ -555,18 +557,18 @@
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
             <div class="cause"><span class="tag">저출산: 가치관 변화</span><p>"결혼은 해도 좋고 안 해도 좋다"가 미혼 여성 <span class="nw">61.9%</span>입니다. 젊을수록 자녀가 꼭 필요하다는 응답이 낮습니다.</p></div>
-            <div class="sol"><span class="tag">성평등과 가족 형태 다양화</span><p>젠더 혁명 이론: 성평등이 제도와 인식까지 이어지면 출산율이 반등합니다(북유럽). 한부모⁠·⁠비혼 동거⁠·⁠다문화 가족도 포용합니다.</p></div>
-            <div class="cause"><span class="tag">저출산: 경제적 요인</span><p>고용⁠·⁠소득 불안, 양육비, 출산의 기회비용. 차일드 페널티가 2013~2019년 출산율 하락의 <span class="nw">약 40%</span>를 설명합니다.</p></div>
-            <div class="sol"><span class="tag">청년 일자리⁠·⁠주거, 양육비 완화</span><p>미혼 남녀 모두 가장 효과적인 대책으로 주거 지원을 꼽았습니다. 보육비 지원, 육아 시설, 유연 근무와 육아휴직 개선.</p></div>
+            <div class="sol"><span class="tag">성평등과 가족 형태 다양화</span><p>젠더 혁명 이론: 성평등이 제도와 인식까지 이어지면 출산율이 반등합니다(북유럽). <span class="nw">한부모·비혼</span> <span class="nw">동거·다문화</span> 가족도 포용합니다.</p></div>
+            <div class="cause"><span class="tag">저출산: 경제적 요인</span><p><span class="nw">고용·소득</span> 불안, 양육비, 출산의 기회비용. 차일드 페널티가 2013~2019년 출산율 하락의 <span class="nw">약 40%</span>를 설명합니다.</p></div>
+            <div class="sol"><span class="tag">청년 <span class="nw">일자리·주거</span>, 양육비 완화</span><p>미혼 남녀 모두 가장 효과적인 대책으로 주거 지원을 꼽았습니다. 보육비 지원, 육아 시설, 유연 근무와 육아휴직 개선.</p></div>
             <div class="cause"><span class="tag">고령화</span><p>기대수명 연장(의학, 생활 수준)과 저출산이 겹친 결과입니다. 기여도는 저출산 <span class="nw">약 70%</span>, 기대수명 <span class="nw">약 30%</span>입니다.</p></div>
-            <div class="sol"><span class="tag">고령화 대응</span><p>재고용⁠·⁠정년 연장과 노인 일자리, 국민연금⁠·⁠기초연금⁠·⁠장기요양보험, 세대 교류로 인식 개선, AI⁠·⁠로봇으로 노동력 보완.</p></div>
+            <div class="sol"><span class="tag">고령화 대응</span><p><span class="nw">재고용·정년</span> 연장과 노인 일자리, <span class="nw">국민연금·기초연금·장기요양보험</span>, 세대 교류로 인식 개선, <span class="nw">AI·로봇으로</span> 노동력 보완.</p></div>
           </div>
         </div>
         <div class="block">
           <h3>외울 근거</h3>
           <ul class="list">
             <li>66세 이상 빈곤율 <span class="nw">39.3%</span>, OECD 최고</li>
-            <li>인구밀도⁠·⁠전세가격이 높은 지역일수록 출산율이 낮습니다(상관계수 <span class="nw">−0.69</span>, <span class="nw">−0.65</span>)</li>
+            <li><span class="nw">인구밀도·전세가격이</span> 높은 지역일수록 출산율이 낮습니다(상관계수 <span class="nw">−0.69</span>, <span class="nw">−0.65</span>)</li>
           </ul>
         </div>
         <p class="trap"><b>함정</b> 저출산과 고령화의 원인과 대응이 따로 있습니다. 문제에서 하나만 물으면 그쪽만 쓰고, 둘을 섞지 않습니다.</p>
@@ -577,19 +579,19 @@
   <!-- 9장 -->
   <section class="read" id="ch9" aria-labelledby="ch9-h">
     <div class="wrap">
-      <p class="meta">9장 ⁠·⁠ <span class="nw">199~218쪽</span></p>
+      <p class="meta">9장 · <span class="nw">199~218쪽</span></p>
       <h2 id="ch9-h">이방인 혐오와 다문화 사회의 위기</h2>
       <div class="sheet">
         <p class="core">다문화 사회는 되돌릴 수 없고, 노동력 부족을 생각하면 필요하다. 교육과 제도 두 축을 함께 세우면 다양성은 두려움이 아니라 사회적 자산이 된다.</p>
         <div class="block">
           <h3>이야기 흐름</h3>
-          <p class="flow">한국은 단일민족 신화가 강해 외국인을 '우리' 밖의 위협으로 봅니다(역사⁠·⁠문화). 외국인이 일자리를 빼앗는다고 느끼지만 실제로는 내국인이 꺼리는 업종을 채우고 있습니다(경제 불안). 언론은 외국인 범죄를 실제보다 많이 보도합니다(과잉재현). 해결은 이 세 원인을 겨냥합니다. 다문화 교육과 정확한 정보로 편견을 깨고, 보도 윤리를 세우고, 차별금지법과 혐오 범죄 가중처벌로 제도를 고칩니다.</p>
+          <p class="flow">한국은 단일민족 신화가 강해 외국인을 '우리' 밖의 위협으로 봅니다(<span class="nw">역사·문화</span>). 외국인이 일자리를 빼앗는다고 느끼지만 실제로는 내국인이 꺼리는 업종을 채우고 있습니다(경제 불안). 언론은 외국인 범죄를 실제보다 많이 보도합니다(과잉재현). 해결은 이 세 원인을 겨냥합니다. 다문화 교육과 정확한 정보로 편견을 깨고, 보도 윤리를 세우고, 차별금지법과 혐오 범죄 가중처벌로 제도를 고칩니다.</p>
         </div>
         <div class="block">
           <h3>문제점</h3>
           <ul class="list">
             <li><strong>사회통합 저해</strong>: 새 구성원을 배제해 신뢰가 깨지고, 이주배경 아이들이 따돌림을 겪습니다. 인구 절벽 극복에도&nbsp;걸림돌입니다.</li>
-            <li><strong>인권 침해</strong>: 임금⁠·⁠승진 차별이 생기는데 인종차별을 명시적으로 금지하는 법이 없어 구제가 어렵습니다.</li>
+            <li><strong>인권 침해</strong>: <span class="nw">임금·승진</span> 차별이 생기는데 인종차별을 명시적으로 금지하는 법이 없어 구제가 어렵습니다.</li>
             <li><strong>국가 이미지 악화</strong>: 해외 인재와 투자가 한국을 피하고, 출신국과 외교 마찰이 생길 수 있습니다.</li>
           </ul>
         </div>
@@ -597,11 +599,11 @@
           <h3>원인과 해결의 짝</h3>
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
-            <div class="cause"><span class="tag">역사⁠·⁠문화적 배경</span><p>단일민족 신화와 혈통 중심 국민 개념, 내집단⁠·⁠외집단 편향.</p></div>
+            <div class="cause"><span class="tag"><span class="nw">역사·문화적</span> 배경</span><p>단일민족 신화와 혈통 중심 국민 개념, <span class="nw">내집단·외집단</span> 편향.</p></div>
             <div class="sol"><span class="tag">교육</span><p>유치원부터 대학까지 다문화 이해 교육을 하고, 성인 대상 인식 개선 캠페인을 엽니다.</p></div>
             <div class="cause"><span class="tag">경제적 불안</span><p>일자리 경쟁 심리. 실제 외국인 노동자는 취업자의 <span class="nw">약 3%</span>이고 제조업 등 인력 부족 업종에 몰려 있습니다.</p></div>
-            <div class="sol"><span class="tag">다문화 정책 개선</span><p>결혼 이민자 중심에서 이주 노동자⁠·⁠난민⁠·⁠유학생까지 넓힙니다. 공정한 임금과 안전한 근무, 주민자치회 참여를 보장합니다.</p></div>
-            <div class="cause"><span class="tag">언론⁠·⁠미디어</span><p>외국인 범죄의 과잉재현, 온라인 혐오 표현과 가짜 뉴스.</p></div>
+            <div class="sol"><span class="tag">다문화 정책 개선</span><p>결혼 이민자 중심에서 이주 <span class="nw">노동자·난민·유학생까지</span> 넓힙니다. 공정한 임금과 안전한 근무, 주민자치회 참여를 보장합니다.</p></div>
+            <div class="cause"><span class="tag"><span class="nw">언론·미디어</span></span><p>외국인 범죄의 과잉재현, 온라인 혐오 표현과 가짜 뉴스.</p></div>
             <div class="sol"><span class="tag">언론과 법 제도</span><p>국적을 불필요하게 강조하지 않는 보도 윤리, 이주민 기여 사례 보도. 차별금지법 제정, 혐오 범죄 가중처벌.</p></div>
           </div>
         </div>
@@ -621,19 +623,19 @@
   <!-- 10장 -->
   <section class="read" id="ch10" aria-labelledby="ch10-h">
     <div class="wrap">
-      <p class="meta">10장 ⁠·⁠ <span class="nw">219~237쪽</span></p>
+      <p class="meta">10장 · <span class="nw">219~237쪽</span></p>
       <h2 id="ch10-h">디지털 사회의 명과 암</h2>
       <div class="sheet">
-        <p class="core">디지털 전환은 기술만의 변화가 아니라 사회 전체가 함께 준비해야 하는 변화다. 혜택이 특정 계층에 몰리지 않게 정부⁠·⁠기업⁠·⁠시민사회가 협력해야 한다.</p>
+        <p class="core">디지털 전환은 기술만의 변화가 아니라 사회 전체가 함께 준비해야 하는 변화다. 혜택이 특정 계층에 몰리지 않게 <span class="nw">정부·기업·시민사회가</span> 협력해야 한다.</p>
         <div class="block">
           <h3>이야기 흐름</h3>
-          <p class="flow">디지털 기술은 성장과 편리함을 가져왔지만 모두가 똑같이 누리지는 못합니다. 고령층은 기기를 갖고 있어도 쓸 줄 몰라 키오스크 앞에서 막히고, 저소득층은 좋은 기기와 통신을 갖추기 어렵고, 장애인은 접근성이 없는 앱 앞에서 정보를 못 얻습니다. 여기에 개인정보 유출과 사이버 범죄, AI의 편향⁠·⁠책임⁠·⁠일자리⁠·⁠가짜 뉴스⁠·⁠딥페이크 문제가 더해집니다. 해결은 법(개인정보 보호), 노동(재교육), 윤리(AI 윤리 기준), 교육(디지털 리터러시) 네 축입니다.</p>
+          <p class="flow">디지털 기술은 성장과 편리함을 가져왔지만 모두가 똑같이 누리지는 못합니다. 고령층은 기기를 갖고 있어도 쓸 줄 몰라 키오스크 앞에서 막히고, 저소득층은 좋은 기기와 통신을 갖추기 어렵고, 장애인은 접근성이 없는 앱 앞에서 정보를 못 얻습니다. 여기에 개인정보 유출과 사이버 범죄, AI의 <span class="nw">편향·책임·일자리·가짜</span> <span class="nw">뉴스·딥페이크</span> 문제가 더해집니다. 해결은 법(개인정보 보호), 노동(재교육), 윤리(AI 윤리 기준), 교육(디지털 리터러시) 네 축입니다.</p>
         </div>
         <div class="block">
           <h3>문제점 (도전 과제)</h3>
           <ul class="list">
-            <li><strong>디지털 격차</strong>: 교육⁠·⁠금융⁠·⁠취업⁠·⁠공공서비스 이용이 디지털로 넘어가면서 못 쓰는 사람이 사회⁠·⁠경제적으로&nbsp;불리해집니다.</li>
-            <li><strong>개인정보⁠·⁠사이버 범죄</strong>: <span class="nw">2021년</span> 아파트 월패드 해킹으로 집 안이 불법&nbsp;촬영되었습니다.</li>
+            <li><strong>디지털 격차</strong>: <span class="nw">교육·금융·취업·공공서비스</span> 이용이 디지털로 넘어가면서 못 쓰는 사람이 <span class="nw">사회·경제적으로</span>&nbsp;불리해집니다.</li>
+            <li><strong><span class="nw">개인정보·사이버</span> 범죄</strong>: <span class="nw">2021년</span> 아파트 월패드 해킹으로 집 안이 불법&nbsp;촬영되었습니다.</li>
             <li><strong>AI 문제</strong>: 편향(챗봇 '이루다' 출시 <span class="nw">20일</span> 만에 중단), 책임 소재(우버 자율주행차 사고), 일자리 감소와 양극화(사무직 AI 노출도 <span class="nw">100%</span>), 가짜 뉴스, 딥페이크(성적 허위영상물 시정요구 <span class="nw">7,187건</span>, 2023).</li>
           </ul>
         </div>
@@ -642,11 +644,11 @@
           <div class="pairs">
             <div class="ph">원인</div><div class="ph">해결</div>
             <div class="cause"><span class="tag">연령</span><p>70세 이상은 접근 수준이 <span class="nw">88</span>로 높지만 역량 <span class="nw">34.6</span>, 활용 <span class="nw">53.4</span>에 그칩니다(일반 국민 100 기준). 기기가 없는 것보다 쓸 줄 모르는 것이 문제입니다.</p></div>
-            <div class="sol"><span class="tag">디지털 리터러시 교육 (교재)</span><p>학교와 대학, 성인⁠·⁠고령층까지 생애 전반에 걸쳐 교육합니다. 핀란드는 도서관⁠·⁠NGO까지&nbsp;동원합니다.</p></div>
+            <div class="sol"><span class="tag">디지털 리터러시 교육 (교재)</span><p>학교와 대학, <span class="nw">성인·고령층까지</span> 생애 전반에 걸쳐 교육합니다. 핀란드는 <span class="nw">도서관·NGO까지</span>&nbsp;동원합니다.</p></div>
             <div class="cause"><span class="tag">경제적 여건</span><p>저소득층은 고성능 기기와 안정적인 인터넷을 갖추기 어렵습니다.</p></div>
-            <div class="sol"><span class="tag">기기⁠·⁠통신비 지원 (보충)</span><p>저소득층에 기기와 통신비를 지원합니다.</p></div>
+            <div class="sol"><span class="tag"><span class="nw">기기·통신비</span> 지원 (보충)</span><p>저소득층에 기기와 통신비를 지원합니다.</p></div>
             <div class="cause"><span class="tag">신체적 장애</span><p>웹사이트와 앱의 접근성이 부족하면 기본 정보도 얻기 어렵습니다.</p></div>
-            <div class="sol"><span class="tag">접근성 의무화 (보충)</span><p>웹⁠·⁠앱⁠·⁠키오스크에 음성 안내와 큰 글씨를 갖추고 유인 창구를 함께 둡니다.</p></div>
+            <div class="sol"><span class="tag">접근성 의무화 (보충)</span><p><span class="nw">웹·앱·키오스크에</span> 음성 안내와 큰 글씨를 갖추고 유인 창구를 함께 둡니다.</p></div>
           </div>
           <p class="note">'보충'은 교재에 없는 내용입니다. 원인과 짝을 맞추려고 넣었으니 답안에는 짧게만 씁니다.</p>
         </div>
@@ -662,7 +664,7 @@
         <div class="block">
           <h3>외울 근거</h3>
           <ul class="list">
-            <li>키오스크 <span class="nw">19만 대(2019)</span>에서 <span class="nw">45.5만 대(2022)</span>로, 이용자 <span class="nw">46.6%</span>가 불편⁠·⁠피해 경험</li>
+            <li>키오스크 <span class="nw">19만 대(2019)</span>에서 <span class="nw">45.5만 대(2022)</span>로, 이용자 <span class="nw">46.6%</span>가 <span class="nw">불편·피해</span> 경험</li>
             <li>키오스크 때문에 식당 앞에서 주문하지 못한 68세 고령자 사례</li>
           </ul>
         </div>
@@ -686,7 +688,7 @@
   </section>
 </main>
 
-<nav class="dock" aria-label="장 이동">
+<nav class="dock" aria-label="장 이동" hidden>
   <a class="dprev" href="#home" data-dock-prev><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이전</span></a>
   <button class="dmenu" type="button" aria-expanded="false" aria-controls="drawer" data-menu-open>챕터 목록</button>
   <a class="dnext" href="#method" data-dock-next><span>다음</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -708,15 +710,27 @@
   const label = v => {
     const m = v.querySelector('.meta'); const h = v.querySelector('h1, h2').textContent.trim();
     if (v.id === 'home') return '처음 화면';
-    return m ? m.textContent.split('·')[0].replace(/⁠/g, '').trim() + ' ' + h : h;
+    return m ? m.textContent.split('·')[0].trim() + ' ' + h : h;
   };
+  const drawer = document.getElementById('drawer');
   const btns = [...document.querySelectorAll('[data-menu-open]')];
   let opener = btns[0];
   const dockLabel = id => { const a = drawer.querySelector('a[href="#' + id + '"]'); const n = a.querySelector('.dnum').textContent; return (/장$/.test(n) ? n + ' ' : '') + a.lastElementChild.textContent; };
+  const dock = document.querySelector('.dock');
   const dPrev = document.querySelector('[data-dock-prev]'), dNext = document.querySelector('[data-dock-next]');
-  const drawer = document.getElementById('drawer');
   const now = document.querySelector('[data-now]');
   const baseTitle = document.title;
+  // 메뉴가 열려 있는 동안 뒤쪽을 통째로 막는다(포커스·화면 낭독기 모두)
+  const behind = [document.querySelector('header.bar'), document.querySelector('main'), dock, document.querySelector('footer')];
+  // 스크립트가 돌 때만 메뉴 버튼과 아래 막대를 보인다(스크립트가 꺼지면 모든 장이 이어서 보임)
+  root.classList.add('has-js');
+  btns.forEach(b => { b.hidden = false; }); dock.hidden = false;
+  // 장마다 읽던 위치: 뒤로·앞으로 갈 때만 되살리고, 링크로 옮길 때는 맨 위부터
+  history.scrollRestoration = 'manual';
+  const pos = new Map();
+  let cur = null, viaLink = false;
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) viaLink = true; }, true);
+  const focusHead = v => { const h = v.querySelector('h1, h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); };
 
   // 섹션마다 이전·다음 붙이기
   views.forEach((v, i) => {
@@ -735,37 +749,50 @@
   function show(first) {
     let id = location.hash.slice(1);
     if (!ids.includes(id)) { if (id && !first) return; id = 'home'; }
+    if (cur) pos.set(cur, scrollY);
+    const back = !first && !viaLink; viaLink = false; cur = id;
     views.forEach(v => { v.hidden = v.id !== id; });
     const v = views[ids.indexOf(id)];
     drawer.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     now.textContent = id === 'home' ? '' : label(v);
     const i = ids.indexOf(id);
     const setDock = (a, j) => { if (j < 0 || j >= ids.length) { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.tabIndex = -1; return; }
-      a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); a.href = '#' + ids[j]; a.querySelector('span').textContent = dockLabel(ids[j]); a.setAttribute('aria-label', (a === dPrev ? '이전: ' : '다음: ') + label(views[j])); };
+      a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); a.href = '#' + ids[j]; const t = dockLabel(ids[j]); a.querySelector('span').textContent = t; a.setAttribute('aria-label', (a === dPrev ? '이전: ' : '다음: ') + t); };
     setDock(dPrev, i - 1); setDock(dNext, i + 1);
     document.title = id === 'home' ? baseTitle : label(v) + ' · 기말 이해요약';
-    window.scrollTo(0, 0);
-    if (!first) { const h = v.querySelector('h1, h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    window.scrollTo(0, back ? pos.get(id) || 0 : 0);
+    if (!first) focusHead(v);
   }
+
+  // 본문 바로가기: 주소를 #content로 바꾸지 않고 지금 장의 제목으로 포커스만 옮긴다
+  document.querySelector('.skip-link').addEventListener('click', e => { e.preventDefault(); viaLink = false; focusHead(views[ids.indexOf(cur)]); });
 
   function open(e) {
     opener = e && e.currentTarget || btns[0];
-    root.classList.add('is-menu-open'); drawer.inert = false; btns.forEach(b => b.setAttribute('aria-expanded', 'true'));
+    root.classList.add('is-menu-open'); drawer.inert = false; behind.forEach(el => { el.inert = true; });
+    btns.forEach(b => b.setAttribute('aria-expanded', 'true'));
     (drawer.querySelector('[aria-current="page"]') || drawer.querySelector('a')).focus();
   }
   function close(back) {
-    root.classList.remove('is-menu-open'); drawer.inert = true; btns.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    root.classList.remove('is-menu-open'); drawer.inert = true; behind.forEach(el => { el.inert = false; });
+    btns.forEach(b => b.setAttribute('aria-expanded', 'false'));
     if (back) opener.focus();
   }
   btns.forEach(b => b.addEventListener('click', open));
   document.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', () => close(true)));
-  drawer.addEventListener('click', e => { if (e.target.closest('a')) close(false); });
+  drawer.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    close(false);
+    // 지금 보는 장을 다시 누르면 hashchange가 없으니 직접 제목으로 포커스를 옮긴다
+    if (a.getAttribute('href') === '#' + cur) { e.preventDefault(); viaLink = false; scrollTo(0, 0); focusHead(views[ids.indexOf(cur)]); }
+  });
   document.addEventListener('keydown', e => {
     if (!root.classList.contains('is-menu-open')) return;
     if (e.key === 'Escape') { close(true); return; }
     if (e.key === 'Tab') { // 메뉴 안에서만 포커스가 돌게
       const f = [...drawer.querySelectorAll('a, button')]; const a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      if (!drawer.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+      else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
